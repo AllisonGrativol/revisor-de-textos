@@ -2,55 +2,111 @@
 
 ![Revisor de Textos](assets/banner.svg)
 
-Motor de revisão textual para deixar textos mais claros, naturais e adequados ao tom desejado.
+Revisor de português **baseado em regras**, feito só com a biblioteca padrão do Python 3. Ele aponta problemas comuns de escrita — espaçamento, pontuação, maiúsculas, palavras repetidas, acentos esquecidos, crase em expressões fixas e frases muito longas — com o **número da linha** de cada problema, e pode aplicar as correções seguras automaticamente.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17 (12 testes automatizados passando). Honestidade: é um revisor por regras, **não é IA nem corretor gramatical completo** — ele não entende o sentido do texto (veja os limites abaixo).
 
-## Objetivo
+## O que ele detecta
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- Espaço duplo, espaço antes de pontuação e falta de espaço depois do ponto.
+- Sinal de pontuação repetido e texto sem pontuação final.
+- Frase começando com letra minúscula (início ou depois de `.`, `!`, `?`).
+- Palavra repetida em seguida (`foi foi`).
+- Acentos comuns esquecidos, de uma lista embutida com ~80 palavras (`voce` → `você`, `nao` → `não`, `programacao` → `programação`...).
+- Expressões fixas com crase/forma certa (`as vezes` → `às vezes`, `derrepente` → `de repente`...).
+- Frases muito longas (limite configurável) e estatísticas de legibilidade: palavras, frases, parágrafos e média de palavras por frase.
+- Sugestões de formalidade (`pra`, `tá`, `né`) — só apontadas, nunca aplicadas sozinhas.
 
-## Escopo planejado
+## Instalação
 
-- Análise de tom, sugestões de reescrita, preservação de sentido e revisão humana.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
-
-## Stack planejada
-
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
-
-## Estrutura
-
-```text
-.
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
+Não precisa instalar dependências — só Python 3.10+.
 
 ```bash
 git clone https://github.com/AllisonGrativol/revisor-de-textos.git
 cd revisor-de-textos
 ```
 
+## Uso
+
+Revisar um arquivo (só relatório):
+
+```bash
+python3 src/main.py examples/texto-com-erros.txt
+```
+
+Saída real desse comando (resumida):
+
+```text
+=== Relatório de revisão (por regras) ===
+Palavras: 47 | Frases: 3 | Parágrafos: 1
+Média de palavras por frase: 15.7 (frases de tamanho médio)
+
+10 problema(s) encontrado(s):
+  [linha 1] (pontuação) espaço antes de sinal de pontuação
+  [linha 1] (repetição) palavra repetida: 'repetiu repetiu'
+  [linha 1] (expressão) 'as vezes' -> 'às vezes'
+  [linha 1] (acentuação) 'voce' -> 'você'
+  ...
+```
+
+Aplicar as correções seguras e salvar em outro arquivo:
+
+```bash
+python3 src/main.py examples/texto-com-erros.txt --corrigir -o examples/texto-corrigido.txt
+# Texto corrigido salvo em: examples/texto-corrigido.txt
+```
+
+Resultado em [`examples/texto-corrigido.txt`](examples/texto-corrigido.txt):
+
+```text
+Você já percebeu como a programação ajuda na escola? Às vezes a gente escreve um texto correndo e esquece de revisar. Depois percebe que repetiu palavras e que não colocou acento em várias delas.
+```
+
+Outras opções:
+
+```bash
+python3 src/main.py --texto "voce nao veio ." --corrigir   # texto direto no comando
+python3 src/main.py texto.txt --limite-frase 20            # frase longa a partir de 20 palavras
+python3 src/main.py --help
+```
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+# Ran 12 tests ... OK
+```
+
+## Limites honestos
+
+- **Não é IA e não entende o sentido**: não detecta concordância, regência, ambiguidade nem erro de lógica do texto.
+- A lista de acentos é embutida e limitada (~80 palavras comuns); palavra fora da lista não é corrigida.
+- Crase só é tratada em expressões fixas (`às vezes`, `à medida que`); casos que dependem do contexto ficam para a revisão humana.
+- O `--corrigir` só aplica correções seguras e previsíveis; sugestões de estilo nunca são aplicadas sozinhas. Mesmo assim, **leia o resultado** antes de usar.
+- Feito para português brasileiro; textos em outro idioma vão gerar apontamentos sem sentido.
+
+## Estrutura
+
+```text
+.
+├── assets/banner.svg
+├── docs/architecture.md
+├── examples/            # texto com erros + versão corrigida
+├── src/main.py          # ferramenta completa (regras, relatório, CLI)
+├── tests/test_main.py
+├── .gitignore
+├── LICENSE
+├── PROMPT-MUSE.md
+└── README.md
+```
+
 ## Roadmap
 
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
+- [x] Menor caso de uso funcional (relatório + correções seguras)
+- [x] Núcleo com testes automatizados
+- [x] Exemplo reproduzível de uso
+- [ ] Ampliar a lista de acentos e expressões
+- [ ] Relatório em JSON para usar em outros programas
 
 ## PROMPT PARA COLOCAR NO MUSE
 
