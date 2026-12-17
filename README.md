@@ -1,5 +1,7 @@
 # Revisor de Textos
 
+![Revisor de Textos](assets/banner.svg)
+
 Motor de revisão textual para deixar textos mais claros, naturais e adequados ao tom desejado.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
