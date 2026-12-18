@@ -22,4 +22,5 @@
   <rect x="72" y="248" width="250" height="42" rx="21" fill="#f59e0b"/>
   <text x="197" y="276" font-size="19" font-weight="bold" fill="#1e293b" text-anchor="middle">✓ MVP FUNCIONAL</text>
   <text x="72" y="330" font-size="17" fill="#86efac">python3 src/main.py texto.txt --corrigir</text>
+<g aria-label="logotipo"><rect x="1088" y="18" width="94" height="94" rx="24" fill="#059669" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/><text x="1135" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">Aa</text></g>
 </svg>

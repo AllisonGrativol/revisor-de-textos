@@ -2,6 +2,8 @@
 
 ![Revisor de Textos](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Revisor de Textos" width="120"></p>
+
 Revisor de português **baseado em regras**, feito só com a biblioteca padrão do Python 3. Ele aponta problemas comuns de escrita — espaçamento, pontuação, maiúsculas, palavras repetidas, acentos esquecidos, crase em expressões fixas e frases muito longas — com o **número da linha** de cada problema, e pode aplicar as correções seguras automaticamente.
 
 > **Status:** MVP funcional testado em 2026-12-17 (12 testes automatizados passando). Honestidade: é um revisor por regras, **não é IA nem corretor gramatical completo** — ele não entende o sentido do texto (veja os limites abaixo).
